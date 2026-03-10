@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Inventario - Listado de Productos</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700,800" rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <style>
+        #buscador-producto:focus { box-shadow: none; border-color: #4e73df; }
+        .badge-success { background-color: #1cc88a; }
+        .badge-warning { background-color: #f6c23e; color: #212529; }
+        .badge-danger  { background-color: #e74a3b; }
+        .tabla-acciones .btn { padding: .2rem .5rem; font-size: .8rem; }
+        .vendedor-badge { background: linear-gradient(135deg,#f6c23e,#e0a800); color:#fff; padding:3px 10px; border-radius:20px; font-size:.72rem; font-weight:700; }
+        .admin-badge    { background: linear-gradient(135deg,#4e73df,#2e59d9); color:#fff; padding:3px 10px; border-radius:20px; font-size:.72rem; font-weight:700; }
+    </style>
+</head>
+<body id="page-top">
+<div id="wrapper">
+
+    <!-- Sidebar -->
+    <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
+        <a class="sidebar-brand d-flex align-items-center justify-content-center" href="listado-pro.html">
+            <div class="sidebar-brand-icon rotate-n-15"><i class="fas fa-boxes"></i></div>
+            <div class="sidebar-brand-text mx-3">Inventario</div>
+        </a>
+        <hr class="sidebar-divider my-0">
+        <li class="nav-item active">
+            <a class="nav-link" href="listado-pro.html">
+                <i class="fas fa-fw fa-tachometer-alt"></i><span>Dashboard</span>
+            </a>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="sidebar-heading">Módulos</div>
+        <li class="nav-item">
+            <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseProductos">
+                <i class="fas fa-fw fa-box"></i><span>Productos</span>
+            </a>
+            <div id="collapseProductos" class="collapse show" data-parent="#accordionSidebar">
+                <div class="bg-white py-2 collapse-inner rounded">
+                    <h6 class="collapse-header">Acciones:</h6>
+                    <a class="collapse-item active" href="listado-pro.html">Ver Productos</a>
+                    <a class="collapse-item" href="crear-pro.html" id="sidebar-crear">Crear Producto</a>
+                </div>
+            </div>
+        </li>
+        <hr class="sidebar-divider">
+        <div class="text-center d-none d-md-inline">
+            <button class="rounded-circle border-0" id="sidebarToggle"></button>
+        </div>
+    </ul>
+
+    <!-- Content Wrapper -->
+    <div id="content-wrapper" class="d-flex flex-column">
+        <div id="content">
+
+            <!-- Topbar -->
+            <nav class="navbar navbar-expand navbar-light bg-white topbar mb-4 static-top shadow">
+                <button id="sidebarToggleTop" class="btn btn-link d-md-none rounded-circle mr-3">
+                    <i class="fa fa-bars"></i>
+                </button>
+
+                <!-- Buscador en topbar -->
+                <form class="d-none d-sm-inline-block form-inline mr-auto ml-md-3 my-2 my-md-0 mw-100 navbar-search">
+                    <div class="input-group">
+                        <input type="text" id="buscador-producto"
+                            class="form-control bg-light border-0 small"
+                            placeholder="Buscar producto por nombre, precio..."
+                            aria-label="Buscar">
+                        <div class="input-group-append">
+                            <button class="btn btn-primary" type="button">
+                                <i class="fas fa-search fa-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <ul class="navbar-nav ml-auto">
+                    <div class="topbar-divider d-none d-sm-block"></div>
+                    <li class="nav-item dropdown no-arrow">
+                        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button"
+                            data-toggle="dropdown">
+                            <span class="mr-2 d-none d-lg-inline text-gray-600 small" id="topbar-usuario-nombre">Usuario</span>
+                            <span class="mr-2 d-none d-lg-inline" id="topbar-usuario-rol"></span>
+                            <img class="img-profile rounded-circle" src="img/undraw_profile.svg">
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-right shadow animated--grow-in" aria-labelledby="userDropdown">
+                            <a class="dropdown-item" href="crear-pro.html" id="btn-ir-crear">
+                                <i class="fas fa-plus fa-sm fa-fw mr-2 text-gray-400"></i> Crear Producto
+                            </a>
+                            <div class="dropdown-divider"></div>
+                            <a class="dropdown-item" href="#" id="btn-logout">
+                                <i class="fas fa-sign-out-alt fa-sm fa-fw mr-2 text-gray-400"></i> Cerrar Sesión
+                            </a>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+
+            <!-- Page Content -->
+            <div class="container-fluid">
+
+                <!-- Header row -->
+                <div class="d-sm-flex align-items-center justify-content-between mb-4">
+                    <h1 class="h3 mb-0 text-gray-800">Listado de Productos</h1>
+                    <a href="crear-pro.html" id="btn-ir-crear-top"
+                        class="d-none d-sm-inline-block btn btn-sm btn-primary shadow-sm">
+                        <i class="fas fa-plus fa-sm text-white-50"></i> Crear Producto
+                    </a>
+                </div>
+
+                <!-- Stats cards -->
+                <div class="row mb-4" id="stats-row">
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-primary shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Total Productos</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stat-total">—</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-box fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-success shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-success text-uppercase mb-1">Valor en Stock</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stat-valor">—</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-dollar-sign fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-info shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Unidades Totales</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stat-stock">—</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-cubes fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-md-6 mb-4">
+                        <div class="card border-left-warning shadow h-100 py-2">
+                            <div class="card-body">
+                                <div class="row no-gutters align-items-center">
+                                    <div class="col mr-2">
+                                        <div class="text-xs font-weight-bold text-warning text-uppercase mb-1">Stock Bajo (&le;10)</div>
+                                        <div class="h5 mb-0 font-weight-bold text-gray-800" id="stat-bajo">—</div>
+                                    </div>
+                                    <div class="col-auto"><i class="fas fa-exclamation-triangle fa-2x text-gray-300"></i></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabla -->
+                <div class="card shadow mb-4">
+                    <div class="card-header py-3 d-flex align-items-center justify-content-between">
+                        <h6 class="m-0 font-weight-bold text-primary">
+                            <i class="fas fa-table mr-2"></i>Productos registrados
+                        </h6>
+                        <span class="badge badge-primary" id="badge-conteo">0 productos</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-bordered table-hover" id="tabla-productos">
+                                <thead class="thead-light">
+                                    <tr>
+                                        <th width="40">#</th>
+                                        <th>Nombre</th>
+                                        <th>Descripción</th>
+                                        <th width="120">Precio</th>
+                                        <th width="100">Stock</th>
+                                        <th width="80">Imagen</th>
+                                        <th width="130" class="tabla-acciones">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td colspan="7" class="text-center text-muted py-4">
+                                            <i class="fas fa-spinner fa-spin mr-2"></i>Cargando productos...
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <footer class="sticky-footer bg-white">
+            <div class="container my-auto">
+                <div class="copyright text-center my-auto">
+                    <span>Copyright &copy; Inventario 2024</span>
+                </div>
+            </div>
+        </footer>
+    </div>
+</div>
+
+<a class="scroll-to-top rounded" href="#page-top"><i class="fas fa-angle-up"></i></a>
+
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-easing/1.4.1/jquery.easing.min.js"></script>
+<script src="js/sb-admin-2.min.js"></script>
+<script src="js/local.js"></script>
+
+<script>
+// Estadísticas del dashboard — se actualiza tras renderizar
+function actualizarStats() {
+    const productos = getProductos();
+    const total  = productos.length;
+    const valor  = productos.reduce((a, p) => a + (p.precio * p.stock), 0);
+    const stock  = productos.reduce((a, p) => a + p.stock, 0);
+    const bajos  = productos.filter(p => p.stock <= 10).length;
+
+    const el = id => document.getElementById(id);
+    if (el('stat-total')) el('stat-total').textContent = total;
+    if (el('stat-valor')) el('stat-valor').textContent = '$' + valor.toLocaleString('es-CO');
+    if (el('stat-stock')) el('stat-stock').textContent = stock + ' uds.';
+    if (el('stat-bajo'))  el('stat-bajo').textContent  = bajos;
+    if (el('badge-conteo')) el('badge-conteo').textContent = total + ' producto' + (total !== 1 ? 's' : '');
+}
+
+// Parchear iniciarListado para también actualizar stats y badge
+const _origInit = window.iniciarListado;
+document.addEventListener('DOMContentLoaded', () => {
+    setTimeout(actualizarStats, 100);
+
+    // Ocultar "Crear" a vendedores también en sidebar y top
+    const sesion = getSesion();
+    if (sesion && sesion.rol === 'vendedor') {
+        ['btn-ir-crear', 'btn-ir-crear-top', 'sidebar-crear'].forEach(id => {
+            const el = document.getElementById(id);
+            if (el) el.style.display = 'none';
+        });
+        // Mostrar badge de rol
+        const rolEl = document.getElementById('topbar-usuario-rol');
+        if (rolEl) { rolEl.className = 'mr-2 d-none d-lg-inline vendedor-badge'; }
+    } else if (sesion && sesion.rol === 'admin') {
+        const rolEl = document.getElementById('topbar-usuario-rol');
+        if (rolEl) { rolEl.className = 'mr-2 d-none d-lg-inline admin-badge'; }
+    }
+});
+</script>
+</body>
+</html>

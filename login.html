@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Inventario - Iniciar Sesión</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700,800" rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <style>
+        #login-error { display:none; background:#fff3cd; border:1px solid #ffc107; color:#856404; padding:10px 14px; border-radius:6px; font-size:.875rem; margin-bottom:12px; }
+        .login-creds { background:#f8f9fc; border:1px solid #e3e6f0; border-radius:8px; padding:12px 16px; margin-top:14px; font-size:.8rem; color:#5a5c69; }
+        .login-creds strong { color:#4e73df; }
+    </style>
+</head>
+<body class="bg-gradient-primary">
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-12 col-md-9">
+            <div class="card o-hidden border-0 shadow-lg my-5">
+                <div class="card-body p-0">
+                    <div class="row">
+                        <div class="col-lg-6 d-none d-lg-block bg-login-image"></div>
+                        <div class="col-lg-6">
+                            <div class="p-5">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-boxes fa-2x text-primary mb-2 d-block"></i>
+                                    <h1 class="h4 text-gray-900">Sistema de Inventario</h1>
+                                    <p class="text-muted small mb-0">Inicia sesión para continuar</p>
+                                </div>
+
+                                <div id="login-error"></div>
+
+                                <form class="user" id="form-login">
+                                    <div class="form-group">
+                                        <input type="email" class="form-control form-control-user"
+                                            id="exampleInputEmail" placeholder="Correo electrónico...">
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="password" class="form-control form-control-user"
+                                            id="exampleInputPassword" placeholder="Contraseña">
+                                    </div>
+                                    <div class="form-group">
+                                        <div class="custom-control custom-checkbox small">
+                                            <input type="checkbox" class="custom-control-input" id="customCheck">
+                                            <label class="custom-control-label" for="customCheck">Recordarme</label>
+                                        </div>
+                                    </div>
+                                    <button type="button" id="btn-login" class="btn btn-primary btn-user btn-block">
+                                        <i class="fas fa-sign-in-alt fa-fw"></i> Iniciar Sesión
+                                    </button>
+                                </form>
+
+                                <div class="login-creds mt-3">
+                                    <p class="mb-1"><i class="fas fa-info-circle text-primary mr-1"></i> <strong>Cuentas de prueba:</strong></p>
+                                    <p class="mb-1">👑 Admin: <strong>admin@inventario.com</strong> / <strong>admin123</strong></p>
+                                    <p class="mb-0">🛒 Vendedor: <strong>vendedor@inventario.com</strong> / <strong>vendedor123</strong></p>
+                                </div>
+
+                                <hr>
+                                <div class="text-center">
+                                    <a class="small" href="register.html">
+                                        <i class="fas fa-user-plus mr-1"></i> Crear nueva cuenta
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/sb-admin-2.min.js"></script>
+<script src="js/local.js"></script>
+</body>
+</html>

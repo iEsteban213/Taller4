@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Inventario - Registro</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Nunito:400,600,700,800" rel="stylesheet">
+    <link href="css/sb-admin-2.min.css" rel="stylesheet">
+    <style>
+        #registro-error { display:none; background:#f8d7da; border:1px solid #f5c6cb; color:#721c24; padding:10px 14px; border-radius:6px; font-size:.875rem; margin-bottom:12px; }
+    </style>
+</head>
+<body class="bg-gradient-primary">
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-xl-10 col-lg-12 col-md-9">
+            <div class="card o-hidden border-0 shadow-lg my-5">
+                <div class="card-body p-0">
+                    <div class="row">
+                        <div class="col-lg-5 d-none d-lg-block bg-register-image"></div>
+                        <div class="col-lg-7">
+                            <div class="p-5">
+                                <div class="text-center mb-4">
+                                    <i class="fas fa-user-plus fa-2x text-primary mb-2 d-block"></i>
+                                    <h1 class="h4 text-gray-900">Crear Cuenta</h1>
+                                    <p class="text-muted small">Completa el formulario para registrarte</p>
+                                </div>
+
+                                <div id="registro-error"></div>
+
+                                <form class="user" id="form-registro">
+                                    <div class="form-group row">
+                                        <div class="col-sm-12 mb-3 mb-sm-0">
+                                            <input type="text" class="form-control form-control-user"
+                                                id="reg-nombre" placeholder="Nombre completo">
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <input type="email" class="form-control form-control-user"
+                                            id="reg-email" placeholder="Correo electrónico">
+                                    </div>
+                                    <div class="form-group row">
+                                        <div class="col-sm-6 mb-3 mb-sm-0">
+                                            <input type="password" class="form-control form-control-user"
+                                                id="reg-password" placeholder="Contraseña">
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <select class="form-control form-control-user" id="reg-rol"
+                                                style="height:calc(1.5em + 1.3rem + 2px); border-radius:10rem;">
+                                                <option value="">Seleccionar rol...</option>
+                                                <option value="admin">Administrador</option>
+                                                <option value="vendedor">Vendedor</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary btn-user btn-block">
+                                        <i class="fas fa-check-circle fa-fw"></i> Registrarme
+                                    </button>
+                                </form>
+
+                                <hr>
+                                <div class="text-center">
+                                    <a class="small" href="login.html">
+                                        <i class="fas fa-arrow-left mr-1"></i> Ya tengo cuenta, Iniciar sesión
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/4.6.2/js/bootstrap.bundle.min.js"></script>
+<script src="js/sb-admin-2.min.js"></script>
+<script src="js/local.js"></script>
+</body>
+</html>
